@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Актуальный тир-лист Blox Fruits (Update 27.5)</title>
+    <style>
+        :root {
+            --tier-ss: #ff00d4; /* Kitsune */
+            --tier-splus: #ff7ff3; /* Dragon */
+            --tier-s: #ff6b6b; /* Леопард, Т-Рекс */
+            --tier-a: #ffb347; /* Мамонт, Дough */
+            --tier-b: #68d66e; /* Будда, Веном */
+            --tier-c: #779ecb; /* Румпл, Близзард */
+            --tier-d: #99aab5; /* Остальные */
+            --bg-dark: #1e1e2e;
+            --bg-card: #2a2a3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #7289da 0%, #4e5d94 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: white;
+            margin: 0;
+            font-size: 2.8em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            color: #f8f9fa;
+            font-size: 1.2em;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        
+        .update-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .tier-section {
+            margin-bottom: 35px;
+            background-color: #2d2d44;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        
+        .tier-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid;
+        }
+        
+        .tier-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-right: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+            background: linear-gradient(45deg, currentColor, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tier-desc {
+            font-size: 17px;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+        
+        .tier-fruits {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 25px;
+        }
+        
+        .fruit-card {
+            background: linear-gradient(145deg, #2a2a3c, #232335);
+            border-radius: 15px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #3a3a4a;
+        }
+        
+        .fruit-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border-color: currentColor;
+        }
+        
+        .fruit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: currentColor;
+            opacity: 0.7;
+        }
+        
+        .fruit-image {
+            width: 100%;
+            max-width: 110px;
+            height: 110px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: linear-gradient(145deg, #3a3a4a, #2d2d3d);
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .fruit-card:hover .fruit-image {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        .fruit-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        
+        .fruit-value {
+            font-size: 13px;
+            color: #99aab5;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 5px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .fruit-meta {
+            font-size: 12px;
+            color: #bbbbbb;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        /* Цвета для тиров */
+        .tier-ss { border-color: var(--tier-ss); }
+        .tier-ss .tier-name { color: var(--tier-ss); }
+        
+        .tier-splus { border-color: var(--tier-splus); }
+        .tier-splus .tier-name { color: var(--tier-splus); }
+        
+        .tier-s { border-color: var(--tier-s); }
+        .tier-s .tier-name { color: var(--tier-s); }
+        
+        .tier-a { border-color: var(--tier-a); }
+        .tier-a .tier-name { color: var(--tier-a); }
+        
+        .tier-b { border-color: var(--tier-b); }
+        .tier-b .tier-name { color: var(--tier-b); }
+        
+        .tier-c { border-color: var(--tier-c); }
+        .tier-c .tier-name { color: var(--tier-c); }
+        
+        .tier-d { border-color: var(--tier-d); }
+        .tier-d .tier-name { color: var(--tier-d); }
+        
+        .disclaimer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 25px;
+            background: linear-gradient(145deg, #2d2d44, #252538);
+            border-radius: 15px;
+            font-size: 15px;
+            color: #99aab5;
+            border-left: 5px solid #7289da;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .update-info {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 15px;
+            color: #99aab5;
+            padding: 15px;
+            background: rgba(114, 137, 218, 0.1);
+            border-radius: 10px;
+        }
+        
+        .meta-highlight {
+            color: #ffb347;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .tier-fruits {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .tier-name {
+                font-size: 26px;
+            }
+            
+            .tier-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tier-desc {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="update-badge">v27.5</div>
+            <h1>Blox Fruits Tier List</h1>
+            <div class="subtitle">Актуальный рейтинг фруктов после обновления 27.5</div>
+        </header>
+
+        <div class="update-info">
+            <strong>Обновление 27.5 Мета:</strong> Kitsune, Dragon, Leopard, Lightning, Pain - абсолютные лидеры | Новые баффы/нерфы баланса
+        </div>
+
+        <!-- SS Tier (Kitsune) -->
+        <div class="tier-section tier-ss">
+            <div class="tier-header">
+                <div class="tier-name">SS Tier</div>
+                <div class="tier-desc">Absolute friuts</div>
+            </div>
+            <div class="tier-fruits">
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Dragon', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/2/29/Dragon_Fruit.png/revision/latest?cb=20241218114129" alt="Dragon" class="fruit-image">
+                    <div class="fruit-name">Dragon</div>
+                    <div class="fruit-value">East= 3200, West= 3450</div>
+                    <div class="fruit-meta">Мета после реворка</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Kitsune', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/blox-fruits/images/a/a8/KitsuneB.png/revision/latest/scale-to-width-down/1200?cb=20241223163335&path-prefix=ru" alt="Kitsune" class="fruit-image">
+                    <div class="fruit-name">Kitsune</div>
+                    <div class="fruit-value">800</div>
+                    <div class="fruit-meta">Топ 1 в игре</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Lightning', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/7/78/Lightning_Fruit.png/revision/latest?cb=20231027120057" alt="Lightning" class="fruit-image">
+                    <div class="fruit-name">Lightning</div>
+                    <div class="fruit-value">110</div>
+                    <div class="fruit-meta">Топ 2 в мире по PvP потенциалу</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Pain', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/4/40/Pain_Fruit.png/revision/latest?cb=20231027115724" alt="Pain" class="fruit-image">
+                    <div class="fruit-name">Pain</div>
+                    <div class="fruit-value">80</div>
+                    <div class="fruit-meta">Нестабильный, но хороший в PvP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S+ Tier -->
+        <div class="tier-section tier-splus">
+            <div class="tier-header">
+                <div class="tier-name">S+ Tier</div>
+                <div class="tier-desc">Элитные фрукты хорошые для PvP</div>
+            </div>
+            <div class="tier-fruits">
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Yeti', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/2/2f/Yeti_Fruit.png/revision/latest?cb=20241226020230" alt="Yeti" class="fruit-image">
+                    <div class="fruit-name">Yeti</div>
+                    <div class="fruit-value">450</div>
+                    <div class="fruit-meta">Контроль, Сильный в PvP, Норм в PvE</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Leopard', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/a/a3/Leopard_Fruit.png/revision/latest?cb=20231027115615" alt="Leopard" class="fruit-image">
+                    <div class="fruit-name">Leopard</div>
+                    <div class="fruit-value">220</div>
+                    <div class="fruit-meta">Стабильная валюта</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Dough', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/0/02/Dough_Fruit.png/revision/latest?cb=20231210155057" alt="Dough" class="fruit-image">
+                    <div class="fruit-name">Dough</div>
+                    <div class="fruit-value">120</div>
+                    <div class="fruit-meta">Проводка/Контроль, Сильный в PvP</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Portal', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/8/8a/Portal_Fruit.png/revision/latest?cb=20231027115746" alt="Portal" class="fruit-image">
+                    <div class="fruit-name">Portal</div>
+                    <div class="fruit-value">45</div>
+                    <div class="fruit-meta">Контроль, Сильный в PvP (Было комбо которое убивало Админов)</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Spider', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/6/61/Spider_Fruit.png/revision/latest?cb=20231027120241" alt="Spider" class="fruit-image">
+                    <div class="fruit-name">Spider</div>
+                    <div class="fruit-value">Nothing</div>
+                    <div class="fruit-meta">Контроль, Сильный в PvP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S Tier -->
+        <div class="tier-section tier-s">
+            <div class="tier-header">
+                <div class="tier-name">S Tier</div>
+                <div class="tier-desc">Топовые фрукты для PvE и PvP</div>
+            </div>
+            <div class="tier-fruits">
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Gas', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/e/ed/Gas_Fruit.png/revision/latest?cb=20241223162315" alt="Gas" class="fruit-image">
+                    <div class="fruit-name">Gas</div>
+                    <div class="fruit-value">250</div>
+                    <div class="fruit-meta">Хорош как и PvP так и в PvE</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/T-Rex', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d9/T-Rex_Fruit.png/revision/latest?cb=20231226191220" alt="T-Rex" class="fruit-image">
+                    <div class="fruit-name">T-Rex</div>
+                    <div class="fruit-value">80</div>
+                    <div class="fruit-meta">Нормальный в PvP</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Love', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/b/b3/Love_Fruit.png/revision/latest?cb=20231027115630" alt="Love" class="fruit-image">
+                    <div class="fruit-name">Love</div>
+                    <div class="fruit-value">Nothing</div>
+                    <div class="fruit-meta">Хорошый стан и для PvE и PvP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- A Tier -->
+        <div class="tier-section tier-a">
+            <div class="tier-header">
+                <div class="tier-name">A Tier</div>
+                <div class="tier-desc">Cильные фрукты</div>
+            </div>
+            <div class="tier-fruits">
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Control', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/blox-fruits/images/d/d8/ControlB.png/revision/latest?cb=20231028095136&path-prefix=ru" alt="Control" class="fruit-image">
+                    <div class="fruit-name">Control</div>
+                    <div class="fruit-value">35</div>
+                    <div class="fruit-meta">Много комбо, Хороший стан</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Shadow', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/5/58/Shadow_Fruit.png/revision/latest?cb=20241229033053" alt="Shadow" class="fruit-image">
+                    <div class="fruit-name">Shadow</div>
+                    <div class="fruit-value">15</div>
+                    <div class="fruit-meta">Передвижение, Урон</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Light', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/8/83/Light_Fruit.png/revision/latest?cb=20231027115623" alt="Light" class="fruit-image">
+                    <div class="fruit-name">Light</div>
+                    <div class="fruit-value">Nothing</div>
+                    <div class="fruit-meta">Много комбо, Хороший стан и урон</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Diamond', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/8/88/Diamond_Fruit.png/revision/latest?cb=20231027115405" alt="Diamond" class="fruit-image">
+                    <div class="fruit-name">Diamond</div>
+                    <div class="fruit-value">Nothing</div>
+                    <div class="fruit-meta">Много комбо, Хороший урон</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B Tier -->
+        <div class="tier-section tier-b">
+            <div class="tier-header">
+                <div class="tier-name">B Tier</div>
+                <div class="tier-desc">Хорошие фрукты для Pve</div>
+            </div>
+            <div class="tier-fruits">
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Buddha', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/d/df/Buddha_Fruit.png/revision/latest?cb=20231027115325" alt="Buddha" class="fruit-image">
+                    <div class="fruit-name">Buddha</div>
+                    <div class="fruit-value">40</div>
+                    <div class="fruit-meta">Лучший для фарма</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Spirit', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/4acaffe4-03a3-478c-8382-be8e6f3dfbb7/scale-to-width/755" alt="Spirit" class="fruit-image">
+                    <div class="fruit-name">Spirit</div>
+                    <div class="fruit-value">35</div>
+                    <div class="fruit-meta">Скорость, Урон</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Venom', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/d/d2/Venom_Fruit.png/revision/latest?cb=20231027120425" alt="Venom" class="fruit-image">
+                    <div class="fruit-name">Venom</div>
+                    <div class="fruit-value">30</div>
+                    <div class="fruit-meta">Урон, Контроль</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Mammoth', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/9/95/Mammoth_Fruit.png/revision/latest?cb=20231027115702" alt="Mammoth" class="fruit-image">
+                    <div class="fruit-name">Mammoth</div>
+                    <div class="fruit-value">20</div>
+                    <div class="fruit-meta">Танк, Урон</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Magma', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/2/27/Magma_Fruit.png/revision/latest?cb=20231027115640" alt="Magma" class="fruit-image">
+                    <div class="fruit-name">Magma</div>
+                    <div class="fruit-value">Nothing</div>
+                    <div class="fruit-meta">Лучший для фарма как Buddha</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- C Tier -->
+        <div class="tier-section tier-c">
+            <div class="tier-header">
+                <div class="tier-name">C Tier</div>
+                <div class="tier-desc">Средние фрукты для новичков</div>
+            </div>
+            <div class="tier-fruits">
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Blizzard', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/c/c9/Blizzard_Fruit.png/revision/latest?cb=20231027115313" alt="Blizzard" class="fruit-image">
+                    <div class="fruit-name">Blizzard</div>
+                    <div class="fruit-value">18</div>
+                    <div class="fruit-meta">Хорош для PvE, PvP (если вы фруктовик)</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Sound', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/b/ba/Sound_Fruit.png/revision/latest?cb=20231027120231" alt="Sound" class="fruit-image">
+                    <div class="fruit-name">Sound</div>
+                    <div class="fruit-value">7</div>
+                    <div class="fruit-meta">Имеет потенциал в PvE</div>
+                </div>
+                <div class="fruit-card" onclick="window.open('https://blox-fruits.fandom.com/wiki/Phoenix', '_blank')">
+                    <img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/f/fc/Phoenix_Fruit.png/revision/latest?cb=20231027115733" alt="Phoenix" class="fruit-image">
+                    <div class="fruit-name">Phoenix</div>
+                    <div class="fruit-value">8</div>
+                    <div class="fruit-meta">Хорош для помощи в команде, хороший Heal</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <p><strong>⚠️ Внимание:</strong> Ценности основаны на текущем trading-сообществе (Сентябрь 2025). Стоимость может меняться после обновлений. </p>
+            <p><strong>Текущая мета:</strong> Kitsune > Dragon > Lightning > Pain > Mammoth > T-Rex. Buddha остаётся лучшим для фарма.</p>
+            <p>Для точных цен проверяйте официальный Discord сервер Blox Fruits.</p>
+        </div>
+    </div>
+</body>
+</html>
